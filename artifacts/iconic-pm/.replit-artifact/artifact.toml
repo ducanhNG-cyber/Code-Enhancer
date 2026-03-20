@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "ICONIC Project Management"
+version = "1.0.0"
+id = "artifacts/iconic-pm"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22588
+
+[services.development]
+run = "pnpm --filter @workspace/iconic-pm run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/iconic-pm", "run", "build" ]
+publicDir = "artifacts/iconic-pm/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22588"
+BASE_PATH = "/"

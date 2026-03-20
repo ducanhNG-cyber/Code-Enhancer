@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICONIC - Project Management</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="login-page" class="login-container">
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">ICONIC</h1>
+                <p class="hero-subtitle">Revolutionize your project management with our all-in-one platform. Streamline workflows, boost productivity, and achieve your goals faster.</p>
+            </div>
+            
+            <!-- Login Card -->
+            <div class="login-card">
+                <div class="login-header">
+                    <h1><i class="fas fa-cube"></i> ICONIC</h1>
+                    <p>Project Management Platform</p>
+                </div>
+                <form id="login-form" class="login-form">
+                    <div class="form-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="login-email" placeholder="Email Address" required>
+                    </div>
+                    <div class="form-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="login-password" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="login-btn">
+                        <i class="fas fa-sign-in-alt"></i> Sign In
+                    </button>
+                    <div class="login-footer">
+                        <p>Don't have an account? <a href="#" id="show-register">Sign up</a></p>
+                        <div class="demo-section">
+                            <h4>Quick Demo</h4>
+                            <div class="demo-credentials">
+                                <span>Email: demo@example.com</span>
+                                <span>Password: demo123</span>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Scroll Indicator -->
+            <div class="scroll-indicator">
+                <i class="fas fa-chevron-down"></i> Discover More
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="features-section">
+            <div class="features-container">
+                <h2 class="section-title">Powerful Features</h2>
+                <p class="section-subtitle">Everything you need to manage your projects efficiently and effectively</p>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <h3 class="feature-title">Task Management</h3>
+                        <p class="feature-description">Organize and track your tasks with our intuitive Kanban board. Drag and drop to manage workflow, assign tasks, and monitor progress in real-time.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-bullhorn"></i>
+                        </div>
+                        <h3 class="feature-title">Campaign Management</h3>
+                        <p class="feature-description">Plan, execute, and monitor your marketing campaigns. Track progress, manage teams, and optimize performance across all your projects.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3 class="feature-title">Analytics & Insights</h3>
+                        <p class="feature-description">Make data-driven decisions with comprehensive analytics. Track ROI, forecast performance, and gain actionable insights for better results.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <h3 class="feature-title">Content Scheduling</h3>
+                        <p class="feature-description">Plan and schedule content across multiple platforms. Visual calendar view makes it easy to organize your content strategy.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <h3 class="feature-title">KPI Dashboard</h3>
+                        <p class="feature-description">Monitor team performance and project metrics. Track completion rates, productivity, and key performance indicators.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h3 class="feature-title">Knowledge Hub</h3>
+                        <p class="feature-description">Centralize your documents, templates, and guidelines. Easy search and categorization for quick access to important resources.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Preview Section -->
+        <div class="dashboard-preview">
+            <h2 class="preview-title">Beautiful, Intuitive Interface</h2>
+            <p class="preview-subtitle">Experience the future of project management with our modern, responsive design</p>
+            <!-- Mock dashboard preview image -->
+            <div style="background: rgba(255,255,255,0.1); padding: 2rem; border-radius: 16px; display: inline-block;">
+                <div style="width: 600px; height: 300px; background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05)); border-radius: 12px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,0.2);">
+                    <div style="text-align: center; color: white;">
+                        <i class="fas fa-desktop" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.8;"></i>
+                        <h3 style="margin-bottom: 0.5rem;">Modern Dashboard</h3>
+                        <p style="opacity: 0.9;">Clean, professional interface designed for productivity</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Register Page -->
+        <div id="register-page" class="login-container register-page" style="display: none;">
+            <div class="register-card">
+                <div class="login-header">
+                    <h1><i class="fas fa-cube"></i> ICONIC</h1>
+                    <p>Create your account</p>
+                </div>
+                <form id="register-form" class="login-form">
+                    <div class="form-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="register-name" placeholder="Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="register-email" placeholder="Email Address" required>
+                    </div>
+                    <div class="form-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="register-password" placeholder="Password" required>
+                    </div>
+                    <div class="form-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="register-confirm" placeholder="Confirm Password" required>
+                    </div>
+                    <button type="submit" class="login-btn">
+                        <i class="fas fa-user-plus"></i> Create Account
+                    </button>
+                    <div class="login-footer">
+                        <p>Already have an account? <a href="#" id="show-login">Sign in</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="app" class="app-container" style="display: none;">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-cube"></i> ICONIC</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item active" data-page="dashboard">
+                        <a href="#"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                    </li>
+                    <li class="nav-item" data-page="tasks">
+                        <a href="#"><i class="fas fa-tasks"></i> Task Management</a>
+                    </li>
+                    <li class="nav-item" data-page="campaigns">
+                        <a href="#"><i class="fas fa-bullhorn"></i> Campaigns</a>
+                    </li>
+                    <li class="nav-item" data-page="analytics">
+                        <a href="#"><i class="fas fa-chart-line"></i> Analytics</a>
+                    </li>
+                    <li class="nav-item" data-page="kpi">
+                        <a href="#"><i class="fas fa-chart-bar"></i> KPI Dashboard</a>
+                    </li>
+                    <li class="nav-item" data-page="calendar">
+                        <a href="#"><i class="fas fa-calendar"></i> Content Scheduler</a>
+                    </li>
+                    <li class="nav-item" data-page="knowledge">
+                        <a href="#"><i class="fas fa-book"></i> Knowledge Hub</a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-details">
+                        <span id="user-name">User Name</span>
+                        <small id="user-email">user@example.com</small>
+                    </div>
+                    <button id="logout-btn" class="logout-btn"><i class="fas fa-sign-out-alt"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <h1 id="page-title">Dashboard</h1>
+                </div>
+                <div class="header-right">
+                    <div class="search-box">
+                        <input type="text" placeholder="Search...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">3</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Page -->
+            <div id="dashboard-page" class="page-content active">
+                <div class="dashboard-grid">
+                    <!-- KPI Cards -->
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <h3>Total Tasks</h3>
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <div class="kpi-value" id="total-tasks">0</div>
+                        <div class="kpi-change positive">
+                            <i class="fas fa-arrow-up"></i> 12% from last month
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <h3>In Progress</h3>
+                            <i class="fas fa-spinner"></i>
+                        </div>
+                        <div class="kpi-value" id="in-progress-tasks">0</div>
+                        <div class="kpi-change neutral">
+                            <i class="fas fa-minus"></i> Steady
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <h3>Overdue</h3>
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="kpi-value danger" id="overdue-tasks">0</div>
+                        <div class="kpi-change negative">
+                            <i class="fas fa-arrow-down"></i> 5% from last month
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <h3>Completion Rate</h3>
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="kpi-value" id="completion-rate">0%</div>
+                        <div class="kpi-change positive">
+                            <i class="fas fa-arrow-up"></i> 8% from last month
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-content">
+                    <!-- Quick Actions -->
+                    <div class="quick-actions">
+                        <h3>Quick Actions</h3>
+                        <div class="action-buttons">
+                            <button class="btn-primary" id="create-task-btn">
+                                <i class="fas fa-plus"></i> Create Task
+                            </button>
+                            <button class="btn-secondary" id="new-campaign-btn">
+                                <i class="fas fa-bullhorn"></i> New Campaign
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activities -->
+                    <div class="recent-activities">
+                        <h3>Recent Activities</h3>
+                        <div class="activity-list" id="activity-list">
+                            <!-- Activities will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Task Management Page -->
+            <div id="tasks-page" class="page-content">
+                <div class="page-header">
+                    <h2>Task Management</h2>
+                    <button class="btn-primary" id="add-task-btn">
+                        <i class="fas fa-plus"></i> Add Task
+                    </button>
+                </div>
+
+                <div class="kanban-board">
+                    <div class="kanban-column">
+                        <div class="column-header">
+                            <h3>To Do <span class="task-count" id="todo-count">0</span></h3>
+                        </div>
+                        <div class="task-list" id="todo-list" data-status="todo">
+                            <!-- Tasks will be populated here -->
+                        </div>
+                    </div>
+
+                    <div class="kanban-column">
+                        <div class="column-header">
+                            <h3>In Progress <span class="task-count" id="inprogress-count">0</span></h3>
+                        </div>
+                        <div class="task-list" id="inprogress-list" data-status="inprogress">
+                            <!-- Tasks will be populated here -->
+                        </div>
+                    </div>
+
+                    <div class="kanban-column">
+                        <div class="column-header">
+                            <h3>Review <span class="task-count" id="review-count">0</span></h3>
+                        </div>
+                        <div class="task-list" id="review-list" data-status="review">
+                            <!-- Tasks will be populated here -->
+                        </div>
+                    </div>
+
+                    <div class="kanban-column">
+                        <div class="column-header">
+                            <h3>Done <span class="task-count" id="done-count">0</span></h3>
+                        </div>
+                        <div class="task-list" id="done-list" data-status="done">
+                            <!-- Tasks will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Campaigns Page -->
+            <div id="campaigns-page" class="page-content">
+                <div class="page-header">
+                    <h2>Campaigns</h2>
+                    <button class="btn-primary" id="add-campaign-btn">
+                        <i class="fas fa-plus"></i> New Campaign
+                    </button>
+                </div>
+
+                <div class="campaigns-grid" id="campaigns-grid">
+                    <!-- Campaigns will be populated here -->
+                </div>
+            </div>
+
+            <!-- Analytics Page -->
+            <div id="analytics-page" class="page-content">
+                <div class="page-header">
+                    <h2>Campaign Analytics</h2>
+                    <div class="analytics-controls">
+                        <select id="analytics-campaign-select" style="padding: 0.5rem; border-radius: 6px; border: 1px solid var(--border-color);">
+                            <option value="all">All Campaigns</option>
+                        </select>
+                        <button class="btn-primary" id="update-analytics-btn">
+                            <i class="fas fa-sync"></i> Update Analytics
+                        </button>
+                    </div>
+                </div>
+
+                <div class="analytics-grid">
+                    <!-- ROI Calculator -->
+                    <div class="analytics-card">
+                        <div class="analytics-header">
+                            <h3><i class="fas fa-calculator"></i> ROI Calculator</h3>
+                        </div>
+                        <div class="analytics-body">
+                            <div class="roi-inputs">
+                                <div class="form-group">
+                                    <label for="investment-cost">Investment Cost ($)</label>
+                                    <input type="number" id="investment-cost" placeholder="10000" value="10000">
+                                </div>
+                                <div class="form-group">
+                                    <label for="expected-revenue">Expected Revenue ($)</label>
+                                    <input type="number" id="expected-revenue" placeholder="50000" value="50000">
+                                </div>
+                                <div class="form-group">
+                                    <label for="conversion-rate">Conversion Rate (%)</label>
+                                    <input type="number" id="conversion-rate" placeholder="5" value="5">
+                                </div>
+                                <button class="btn-primary" id="calculate-roi-btn">Calculate ROI</button>
+                            </div>
+                            <div class="roi-results" id="roi-results">
+                                <div class="roi-metric">
+                                    <span class="metric-label">ROI</span>
+                                    <span class="metric-value" id="roi-value">0%</span>
+                                </div>
+                                <div class="roi-metric">
+                                    <span class="metric-label">Profit</span>
+                                    <span class="metric-value" id="profit-value">$0</span>
+                                </div>
+                                <div class="roi-metric">
+                                    <span class="metric-label">Break-even</span>
+                                    <span class="metric-value" id="breakeven-value">0%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Campaign Forecasting -->
+                    <div class="analytics-card">
+                        <div class="analytics-header">
+                            <h3><i class="fas fa-chart-line"></i> Campaign Forecasting</h3>
+                        </div>
+                        <div class="analytics-body">
+                            <div class="forecast-inputs">
+                                <div class="form-group">
+                                    <label for="forecast-days">Forecast Period (days)</label>
+                                    <input type="number" id="forecast-days" placeholder="30" value="30">
+                                </div>
+                                <div class="form-group">
+                                    <label for="growth-rate">Daily Growth Rate (%)</label>
+                                    <input type="number" id="growth-rate" placeholder="2" value="2">
+                                </div>
+                                <button class="btn-primary" id="generate-forecast-btn">Generate Forecast</button>
+                            </div>
+                            <div class="forecast-results">
+                                <div class="forecast-metric">
+                                    <span class="metric-label">Projected Reach</span>
+                                    <span class="metric-value" id="projected-reach">0</span>
+                                </div>
+                                <div class="forecast-metric">
+                                    <span class="metric-label">Projected Conversions</span>
+                                    <span class="metric-value" id="projected-conversions">0</span>
+                                </div>
+                                <div class="forecast-metric">
+                                    <span class="metric-label">Projected Revenue</span>
+                                    <span class="metric-value" id="projected-revenue">$0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Performance Metrics -->
+                    <div class="analytics-card">
+                        <div class="analytics-header">
+                            <h3><i class="fas fa-tachometer-alt"></i> Performance Metrics</h3>
+                        </div>
+                        <div class="analytics-body">
+                            <div class="metrics-display">
+                                <div class="metric-card">
+                                    <div class="metric-icon"><i class="fas fa-eye"></i></div>
+                                    <div class="metric-info">
+                                        <div class="metric-value" id="total-impressions">0</div>
+                                        <div class="metric-label">Total Impressions</div>
+                                    </div>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="metric-icon"><i class="fas fa-mouse-pointer"></i></div>
+                                    <div class="metric-info">
+                                        <div class="metric-value" id="total-clicks">0</div>
+                                        <div class="metric-label">Total Clicks</div>
+                                    </div>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="metric-icon"><i class="fas fa-percentage"></i></div>
+                                    <div class="metric-info">
+                                        <div class="metric-value" id="avg-cvr">0%</div>
+                                        <div class="metric-label">Avg CVR</div>
+                                    </div>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="metric-icon"><i class="fas fa-dollar-sign"></i></div>
+                                    <div class="metric-info">
+                                        <div class="metric-value" id="avg-cpc">0</div>
+                                        <div class="metric-label">Avg CPC</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Campaign Comparison -->
+                    <div class="analytics-card full-width">
+                        <div class="analytics-header">
+                            <h3><i class="fas fa-balance-scale"></i> Campaign Comparison</h3>
+                        </div>
+                        <div class="analytics-body">
+                            <div class="comparison-chart">
+                                <canvas id="comparison-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Trend Analysis -->
+                    <div class="analytics-card full-width">
+                        <div class="analytics-header">
+                            <h3><i class="fas fa-chart-area"></i> Trend Analysis</h3>
+                        </div>
+                        <div class="analytics-body">
+                            <div class="trend-chart">
+                                <canvas id="trend-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KPI Dashboard Page -->
+            <div id="kpi-page" class="page-content">
+                <div class="page-header">
+                    <h2>KPI Dashboard</h2>
+                </div>
+
+                <div class="kpi-dashboard">
+                    <div class="kpi-metrics">
+                        <h3>Team Performance</h3>
+                        <div class="metrics-grid" id="team-metrics">
+                            <!-- Team metrics will be populated here -->
+                        </div>
+                    </div>
+
+                    <div class="kpi-charts">
+                        <h3>Completion Trends</h3>
+                        <div class="chart-container">
+                            <canvas id="completion-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Calendar Page -->
+            <div id="calendar-page" class="page-content">
+                <div class="page-header">
+                    <h2>Content Scheduler</h2>
+                    <button class="btn-primary" id="add-content-btn">
+                        <i class="fas fa-plus"></i> Schedule Content
+                    </button>
+                </div>
+
+                <div class="calendar-container">
+                    <div id="calendar"></div>
+                </div>
+            </div>
+
+            <!-- Knowledge Hub Page -->
+            <div id="knowledge-page" class="page-content">
+                <div class="page-header">
+                    <h2>Knowledge Hub</h2>
+                    <div class="search-documents">
+                        <input type="text" id="doc-search" placeholder="Search documents...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                </div>
+
+                <div class="knowledge-content">
+                    <div class="categories">
+                        <h3>Categories</h3>
+                        <ul id="categories-list">
+                            <li class="category-item active" data-category="all">All Documents</li>
+                            <li class="category-item" data-category="guidelines">Guidelines</li>
+                            <li class="category-item" data-category="assets">Campaign Assets</li>
+                            <li class="category-item" data-category="templates">Templates</li>
+                        </ul>
+                    </div>
+
+                    <div class="documents-grid" id="documents-grid">
+                        <!-- Documents will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- Task Modal -->
+    <div id="task-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="task-modal-title">Add New Task</h3>
+                <button class="modal-close" id="close-task-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="task-form">
+                    <input type="hidden" id="task-id">
+                    <div class="form-group">
+                        <label for="task-title">Task Title</label>
+                        <input type="text" id="task-title" placeholder="Enter task title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="task-description">Description</label>
+                        <textarea id="task-description" placeholder="Task description"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="task-assignee">Assignee</label>
+                            <input type="text" id="task-assignee" placeholder="Assignee name">
+                        </div>
+                        <div class="form-group">
+                            <label for="task-priority">Priority</label>
+                            <select id="task-priority">
+                                <option value="low">Low</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="high">High</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="task-deadline">Deadline</label>
+                            <input type="date" id="task-deadline">
+                        </div>
+                        <div class="form-group">
+                            <label for="task-campaign">Campaign</label>
+                            <select id="task-campaign">
+                                <option value="">None</option>
+                            </select>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="close-task-modal-btn">Cancel</button>
+                <button class="btn-primary" id="save-task-btn">Save Task</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Campaign Modal -->
+    <div id="campaign-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="campaign-modal-title">New Campaign</h3>
+                <button class="modal-close" id="close-campaign-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="campaign-form">
+                    <input type="hidden" id="campaign-id">
+                    <div class="form-group">
+                        <label for="campaign-name">Campaign Name</label>
+                        <input type="text" id="campaign-name" placeholder="Enter campaign name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="campaign-description">Description</label>
+                        <textarea id="campaign-description" placeholder="Campaign description"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="campaign-status">Status</label>
+                            <select id="campaign-status">
+                                <option value="planning">Planning</option>
+                                <option value="active" selected>Active</option>
+                                <option value="completed">Completed</option>
+                                <option value="cancelled">Cancelled</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="campaign-team">Team Members</label>
+                            <input type="text" id="campaign-team" placeholder="Team members (comma separated)">
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="close-campaign-modal-btn">Cancel</button>
+                <button class="btn-primary" id="save-campaign-btn">Save Campaign</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Content Modal -->
+    <div id="content-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Schedule Content</h3>
+                <button class="modal-close" id="close-content-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="content-form">
+                    <div class="form-group">
+                        <label for="content-title">Content Title</label>
+                        <input type="text" id="content-title" placeholder="Enter content title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="content-platform">Platform</label>
+                        <select id="content-platform">
+                            <option value="facebook">Facebook</option>
+                            <option value="instagram">Instagram</option>
+                            <option value="twitter">Twitter</option>
+                            <option value="linkedin">LinkedIn</option>
+                            <option value="tiktok">TikTok</option>
+                            <option value="youtube">YouTube</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="content-date">Scheduled Date</label>
+                        <input type="datetime-local" id="content-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="content-description">Description</label>
+                        <textarea id="content-description" placeholder="Content description"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="close-content-modal-btn">Cancel</button>
+                <button class="btn-primary" id="save-content-btn">Schedule Content</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Document Modal -->
+    <div id="document-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="document-modal-title">Upload Document</h3>
+                <button class="modal-close" id="close-document-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="document-form">
+                    <div class="form-group">
+                        <label for="document-title">Document Title</label>
+                        <input type="text" id="document-title" placeholder="Enter document title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="document-category">Category</label>
+                        <select id="document-category">
+                            <option value="guidelines">Guidelines</option>
+                            <option value="assets">Campaign Assets</option>
+                            <option value="templates">Templates</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="document-file">File</label>
+                        <input type="file" id="document-file">
+                        <small>Upload PDF, DOCX, or TXT files</small>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="close-document-modal-btn">Cancel</button>
+                <button class="btn-primary" id="save-document-btn">Upload Document</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

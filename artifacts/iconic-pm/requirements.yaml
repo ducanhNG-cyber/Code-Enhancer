@@ -1,0 +1,22 @@
+packages:
+  "framer-motion": "For smooth page transitions, layout animations, and premium modals"
+  "recharts": "For advanced analytics charts and data visualization"
+  "@hello-pangea/dnd": "For high-performance drag and drop in the Kanban board"
+  "canvas-confetti": "For task completion celebration animations"
+  "@types/canvas-confetti": "Types for canvas-confetti"
+  "date-fns": "For advanced calendar and date manipulation in the Content Scheduler"
+  "uuid": "For generating unique IDs for local storage items"
+  "@types/uuid": "Types for uuid"
+  "clsx": "For conditional class names"
+  "tailwind-merge": "For merging tailwind classes"
+
+images:
+  - path: "artifacts/iconic-pm/public/images/hero-bg.png"
+    description: "Abstract gradient mesh background in deep indigo and vibrant purple with soft light leaks, modern premium SaaS aesthetic, clean"
+    aspect_ratio: "16:9"
+
+notes:
+  - All data is persisted to localStorage as requested.
+  - Used @hello-pangea/dnd for robust Kanban drag-and-drop.
+  - Built a custom responsive calendar using date-fns for the Content Scheduler.
+  - Built a custom Framer Motion Modal for all dialogs to ensure beautiful, consistent animations.
