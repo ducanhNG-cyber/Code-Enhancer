@@ -1,6 +1,6 @@
 import { Layout } from "@/components/layout/Layout";
-import { useContents, useCreateContent } from "@/hooks/use-data";
-import { Plus, ChevronLeft, ChevronRight, Calendar as CalIcon } from "lucide-react";
+import { useContents, useCreateContent, useUpdateContent, useDeleteContent } from "@/hooks/use-data";
+import { Plus, ChevronLeft, ChevronRight, Calendar as CalIcon, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { Modal } from "@/components/ui/Modal";
 import { format, addMonths, subMonths, startOfMonth, endOfMonth, startOfWeek, endOfWeek, eachDayOfInterval, isSameMonth, isSameDay } from "date-fns";
@@ -10,10 +10,12 @@ import { Content } from "@/lib/types";
 export default function ContentScheduler() {
   const { data: contents = [] } = useContents();
   const createContent = useCreateContent();
+  const updateContent = useUpdateContent();
+  const deleteContent = useDeleteContent();
 
   const [currentDate, setCurrentDate] = useState(new Date());
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [selectedDate, setSelectedDate] = useState<Date | null>(null);
+  const [editingContent, setEditingContent] = useState<Content | null>(null);
   
   const [formData, setFormData] = useState<Partial<Content>>({
     title: '', platform: 'instagram', date: '', description: ''
@@ -30,15 +32,33 @@ export default function ContentScheduler() {
   const nextMonth = () => setCurrentDate(addMonths(currentDate, 1));
   const prevMonth = () => setCurrentDate(subMonths(currentDate, 1));
 
-  const handleDayClick = (day: Date) => {
-    setSelectedDate(day);
-    setFormData({ ...formData, date: format(day, "yyyy-MM-dd'T'10:00") });
+  const openCreateModal = (day: Date) => {
+    setEditingContent(null);
+    setFormData({ title: '', platform: 'instagram', date: format(day, "yyyy-MM-dd'T'10:00"), description: '' });
+    setIsModalOpen(true);
+  };
+
+  const openEditModal = (content: Content, e: React.MouseEvent) => {
+    e.stopPropagation();
+    setEditingContent(content);
+    setFormData(content);
     setIsModalOpen(true);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    createContent.mutate(formData as any, { onSuccess: () => setIsModalOpen(false) });
+    if (editingContent) {
+      updateContent.mutate({ ...editingContent, ...formData } as Content, { onSuccess: () => setIsModalOpen(false) });
+    } else {
+      createContent.mutate(formData as any, { onSuccess: () => setIsModalOpen(false) });
+    }
+  };
+
+  const handleDelete = () => {
+    if (!editingContent) return;
+    if (window.confirm(`Delete "${editingContent.title}"? This cannot be undone.`)) {
+      deleteContent.mutate(editingContent.id, { onSuccess: () => setIsModalOpen(false) });
+    }
   };
 
   const getPlatformColor = (platform: string) => {
@@ -61,7 +81,7 @@ export default function ContentScheduler() {
           <p className="text-muted-foreground mt-1">Plan and organize your social media strategy.</p>
         </div>
         <button 
-          onClick={() => { setSelectedDate(new Date()); setFormData({...formData, date: format(new Date(), "yyyy-MM-dd'T'10:00")}); setIsModalOpen(true); }}
+          onClick={() => openCreateModal(new Date())}
           className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-primary to-accent text-white rounded-xl font-bold shadow-lg shadow-primary/20 hover:shadow-xl hover:-translate-y-0.5 transition-all"
         >
           <Plus className="w-4 h-4" /> Schedule Post
@@ -102,7 +122,7 @@ export default function ContentScheduler() {
               return (
                 <div 
                   key={i} 
-                  onClick={() => handleDayClick(day)}
+                  onClick={() => openCreateModal(day)}
                   className={cn(
                     "bg-card p-2 sm:p-3 overflow-y-auto custom-scrollbar cursor-pointer transition-colors hover:bg-muted/50 group relative",
                     !isCurrentMonth && "opacity-50 bg-muted/20"
@@ -127,11 +147,11 @@ export default function ContentScheduler() {
                       <div 
                         key={content.id} 
                         className={cn(
-                          "text-xs p-1.5 rounded border truncate shadow-sm",
+                          "text-xs p-1.5 rounded border truncate shadow-sm cursor-pointer hover:brightness-90 transition-all",
                           getPlatformColor(content.platform)
                         )}
-                        title={content.title}
-                        onClick={(e) => { e.stopPropagation(); /* could open edit modal here */ }}
+                        title={`${content.title} — click to edit`}
+                        onClick={(e) => openEditModal(content, e)}
                       >
                         <span className="font-bold opacity-75 mr-1">{format(new Date(content.date), 'HH:mm')}</span>
                         {content.title}
@@ -145,7 +165,11 @@ export default function ContentScheduler() {
         </div>
       </div>
 
-      <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} title="Schedule Content">
+      <Modal 
+        isOpen={isModalOpen} 
+        onClose={() => setIsModalOpen(false)} 
+        title={editingContent ? "Edit Scheduled Post" : "Schedule Content"}
+      >
         <form onSubmit={handleSubmit} className="space-y-5">
           <div>
             <label className="block text-sm font-medium mb-1.5">Content Title</label>
@@ -190,13 +214,26 @@ export default function ContentScheduler() {
               placeholder="Write your post caption here..."
             />
           </div>
-          <div className="pt-4 flex justify-end gap-3 border-t border-border/50">
-            <button type="button" onClick={() => setIsModalOpen(false)} className="px-5 py-2.5 rounded-xl font-medium hover:bg-muted transition-colors">
-              Cancel
-            </button>
-            <button type="submit" className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-primary to-accent text-white font-bold shadow-lg shadow-primary/25 hover:shadow-xl hover:-translate-y-0.5 transition-all">
-              Schedule Post
-            </button>
+          <div className="pt-4 flex justify-between gap-3 border-t border-border/50">
+            <div className="flex gap-2">
+              {editingContent && (
+                <button 
+                  type="button" 
+                  onClick={handleDelete}
+                  className="flex items-center gap-2 px-4 py-2.5 rounded-xl font-medium text-destructive hover:bg-destructive/10 border border-destructive/20 transition-colors"
+                >
+                  <Trash2 className="w-4 h-4" /> Delete
+                </button>
+              )}
+            </div>
+            <div className="flex gap-2">
+              <button type="button" onClick={() => setIsModalOpen(false)} className="px-5 py-2.5 rounded-xl font-medium hover:bg-muted transition-colors">
+                Cancel
+              </button>
+              <button type="submit" className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-primary to-accent text-white font-bold shadow-lg shadow-primary/25 hover:shadow-xl hover:-translate-y-0.5 transition-all">
+                {editingContent ? 'Save Changes' : 'Schedule Post'}
+              </button>
+            </div>
           </div>
         </form>
       </Modal>

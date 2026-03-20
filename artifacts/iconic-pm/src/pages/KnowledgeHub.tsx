@@ -1,6 +1,6 @@
 import { Layout } from "@/components/layout/Layout";
-import { useDocuments, useCreateDocument } from "@/hooks/use-data";
-import { Upload, FileText, FileArchive, Search, Download, Eye, FolderOpen } from "lucide-react";
+import { useDocuments, useCreateDocument, useDeleteDocument } from "@/hooks/use-data";
+import { Upload, FileText, FileArchive, Search, Download, Eye, FolderOpen, Trash2, X, FileType } from "lucide-react";
 import { useState, useMemo } from "react";
 import { Modal } from "@/components/ui/Modal";
 import { Document } from "@/lib/types";
@@ -17,10 +17,12 @@ const CATEGORIES = [
 export default function KnowledgeHub() {
   const { data: documents = [] } = useDocuments();
   const createDocument = useCreateDocument();
+  const deleteDocument = useDeleteDocument();
 
   const [activeCategory, setActiveCategory] = useState('all');
   const [searchTerm, setSearchTerm] = useState('');
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isUploadModalOpen, setIsUploadModalOpen] = useState(false);
+  const [viewingDoc, setViewingDoc] = useState<Document | null>(null);
   
   const [formData, setFormData] = useState<Partial<Document>>({
     title: '', category: 'guidelines', type: 'PDF'
@@ -36,7 +38,39 @@ export default function KnowledgeHub() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    createDocument.mutate({ ...formData, content: 'mock_uploaded_file.ext' } as any, { onSuccess: () => setIsModalOpen(false) });
+    createDocument.mutate({ ...formData, content: formData.title?.toLowerCase().replace(/\s+/g, '_') + '.' + formData.type?.toLowerCase() } as any, { 
+      onSuccess: () => setIsUploadModalOpen(false) 
+    });
+  };
+
+  const handleDownload = (doc: Document) => {
+    const content = [
+      `Document: ${doc.title}`,
+      `Category: ${doc.category}`,
+      `Type: ${doc.type}`,
+      `Date: ${format(new Date(doc.date), 'MMMM d, yyyy')}`,
+      `File: ${doc.content}`,
+      '',
+      '--- Document Preview ---',
+      '',
+      `This is a simulated export of "${doc.title}".`,
+      `In a production environment, this would download the actual ${doc.type} file.`,
+    ].join('\n');
+
+    const blob = new Blob([content], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const link = window.document.createElement('a');
+    link.href = url;
+    link.download = `${doc.title.replace(/\s+/g, '_')}.txt`;
+    link.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleDelete = (doc: Document) => {
+    if (window.confirm(`Delete "${doc.title}"? This action cannot be undone.`)) {
+      deleteDocument.mutate(doc.id);
+      if (viewingDoc?.id === doc.id) setViewingDoc(null);
+    }
   };
 
   const getFileIcon = (type: string) => {
@@ -63,7 +97,7 @@ export default function KnowledgeHub() {
             />
           </div>
           <button 
-            onClick={() => { setFormData({title: '', category: 'guidelines', type: 'PDF'}); setIsModalOpen(true); }}
+            onClick={() => { setFormData({title: '', category: 'guidelines', type: 'PDF'}); setIsUploadModalOpen(true); }}
             className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-primary to-accent text-white rounded-xl font-bold shadow-lg shadow-primary/20 hover:shadow-xl hover:-translate-y-0.5 transition-all whitespace-nowrap"
           >
             <Upload className="w-4 h-4" /> Upload
@@ -118,6 +152,13 @@ export default function KnowledgeHub() {
                     <div className="absolute top-3 right-3 text-xs font-bold px-2 py-1 bg-background border border-border rounded shadow-sm text-muted-foreground">
                       {doc.type}
                     </div>
+                    <button
+                      onClick={() => handleDelete(doc)}
+                      className="absolute top-3 left-3 p-1.5 text-muted-foreground hover:text-destructive bg-background/80 hover:bg-destructive/10 rounded-lg border border-border opacity-0 group-hover:opacity-100 transition-all"
+                      title="Delete document"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
                     {getFileIcon(doc.type)}
                     <h4 className="font-bold text-foreground mt-4 line-clamp-1 w-full px-4" title={doc.title}>{doc.title}</h4>
                   </div>
@@ -127,10 +168,16 @@ export default function KnowledgeHub() {
                       <span>{format(new Date(doc.date), 'MMM d, yyyy')}</span>
                     </div>
                     <div className="flex gap-2">
-                      <button className="flex-1 flex items-center justify-center gap-2 py-2 bg-muted hover:bg-primary hover:text-white rounded-lg transition-colors text-sm font-medium">
+                      <button 
+                        onClick={() => setViewingDoc(doc)}
+                        className="flex-1 flex items-center justify-center gap-2 py-2 bg-muted hover:bg-primary hover:text-white rounded-lg transition-colors text-sm font-medium"
+                      >
                         <Eye className="w-4 h-4" /> View
                       </button>
-                      <button className="flex-1 flex items-center justify-center gap-2 py-2 bg-muted hover:bg-accent hover:text-white rounded-lg transition-colors text-sm font-medium">
+                      <button 
+                        onClick={() => handleDownload(doc)}
+                        className="flex-1 flex items-center justify-center gap-2 py-2 bg-muted hover:bg-accent hover:text-white rounded-lg transition-colors text-sm font-medium"
+                      >
                         <Download className="w-4 h-4" /> Download
                       </button>
                     </div>
@@ -142,7 +189,64 @@ export default function KnowledgeHub() {
         </div>
       </div>
 
-      <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} title="Upload Document">
+      {/* Document View Modal */}
+      <Modal isOpen={!!viewingDoc} onClose={() => setViewingDoc(null)} title="Document Preview">
+        {viewingDoc && (
+          <div className="space-y-5">
+            <div className="flex items-center gap-4 p-4 bg-muted/40 rounded-xl border border-border">
+              <div className="shrink-0">
+                {viewingDoc.type === 'ZIP' || viewingDoc.type === 'RAR' 
+                  ? <FileArchive className="w-12 h-12 text-amber-500" />
+                  : <FileText className="w-12 h-12 text-blue-500" />
+                }
+              </div>
+              <div className="min-w-0">
+                <h3 className="font-bold text-lg text-foreground truncate">{viewingDoc.title}</h3>
+                <p className="text-sm text-muted-foreground mt-0.5">{viewingDoc.content}</p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-3 gap-3">
+              <div className="bg-muted/30 rounded-xl p-3 text-center border border-border/50">
+                <p className="text-xs text-muted-foreground uppercase font-bold tracking-wider mb-1">Type</p>
+                <p className="font-bold text-foreground">{viewingDoc.type}</p>
+              </div>
+              <div className="bg-muted/30 rounded-xl p-3 text-center border border-border/50">
+                <p className="text-xs text-muted-foreground uppercase font-bold tracking-wider mb-1">Category</p>
+                <p className="font-bold text-foreground capitalize">{viewingDoc.category}</p>
+              </div>
+              <div className="bg-muted/30 rounded-xl p-3 text-center border border-border/50">
+                <p className="text-xs text-muted-foreground uppercase font-bold tracking-wider mb-1">Uploaded</p>
+                <p className="font-bold text-foreground">{format(new Date(viewingDoc.date), 'MMM d')}</p>
+              </div>
+            </div>
+
+            <div className="bg-muted/20 rounded-xl border border-dashed border-border p-8 text-center">
+              <FileType className="w-10 h-10 mx-auto mb-3 text-muted-foreground opacity-40" />
+              <p className="text-sm font-medium text-foreground mb-1">Preview not available</p>
+              <p className="text-xs text-muted-foreground">This is a locally stored document reference. Download the file to view its full contents.</p>
+            </div>
+
+            <div className="flex gap-3 pt-4 border-t border-border/50">
+              <button 
+                onClick={() => { handleDelete(viewingDoc); setViewingDoc(null); }}
+                className="flex items-center gap-2 px-4 py-2.5 rounded-xl font-medium text-destructive hover:bg-destructive/10 border border-destructive/20 transition-colors"
+              >
+                <Trash2 className="w-4 h-4" /> Delete
+              </button>
+              <button 
+                onClick={() => handleDownload(viewingDoc)}
+                className="flex-1 flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-primary to-accent text-white font-bold shadow-lg shadow-primary/25 hover:shadow-xl hover:-translate-y-0.5 transition-all"
+              >
+                <Download className="w-4 h-4" /> Download File
+              </button>
+            </div>
+          </div>
+        )}
+      </Modal>
+
+      {/* Upload Modal */}
+      <Modal isOpen={isUploadModalOpen} onClose={() => setIsUploadModalOpen(false)} title="Upload Document">
         <form onSubmit={handleSubmit} className="space-y-5">
           <div>
             <label className="block text-sm font-medium mb-1.5">Document Title</label>
@@ -187,7 +291,7 @@ export default function KnowledgeHub() {
             </div>
           </div>
           <div className="pt-4 flex justify-end gap-3 border-t border-border/50">
-            <button type="button" onClick={() => setIsModalOpen(false)} className="px-5 py-2.5 rounded-xl font-medium hover:bg-muted transition-colors">
+            <button type="button" onClick={() => setIsUploadModalOpen(false)} className="px-5 py-2.5 rounded-xl font-medium hover:bg-muted transition-colors">
               Cancel
             </button>
             <button type="submit" className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-primary to-accent text-white font-bold shadow-lg shadow-primary/25 hover:shadow-xl hover:-translate-y-0.5 transition-all">

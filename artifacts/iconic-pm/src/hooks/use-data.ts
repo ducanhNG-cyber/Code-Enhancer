@@ -37,7 +37,7 @@ export function useAuth() {
 export const logActivity = (action: string, subject: string) => {
   const activities = storage.get<Activity[]>('activities', []);
   activities.unshift({ id: uuidv4(), action, subject, time: new Date().toISOString() });
-  storage.set('activities', activities.slice(0, 50)); // keep last 50
+  storage.set('activities', activities.slice(0, 50));
 };
 
 export function useActivities() {
@@ -153,6 +153,22 @@ export function useUpdateCampaign() {
   });
 }
 
+export function useDeleteCampaign() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (id: string) => {
+      const campaigns = storage.get<Campaign[]>('campaigns', []);
+      const campaign = campaigns.find(c => c.id === id);
+      storage.set('campaigns', campaigns.filter(c => c.id !== id));
+      if (campaign) logActivity('deleted campaign', campaign.name);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['campaigns'] });
+      queryClient.invalidateQueries({ queryKey: ['activities'] });
+    }
+  });
+}
+
 // Documents
 export function useDocuments() {
   return useQuery({
@@ -178,6 +194,22 @@ export function useCreateDocument() {
   });
 }
 
+export function useDeleteDocument() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (id: string) => {
+      const docs = storage.get<Document[]>('documents', []);
+      const doc = docs.find(d => d.id === id);
+      storage.set('documents', docs.filter(d => d.id !== id));
+      if (doc) logActivity('deleted document', doc.title);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['documents'] });
+      queryClient.invalidateQueries({ queryKey: ['activities'] });
+    }
+  });
+}
+
 // Content Scheduler
 export function useContents() {
   return useQuery({
@@ -195,6 +227,42 @@ export function useCreateContent() {
       storage.set('contents', [newContent, ...contents]);
       logActivity('scheduled content', newContent.title);
       return newContent;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['contents'] });
+      queryClient.invalidateQueries({ queryKey: ['activities'] });
+    }
+  });
+}
+
+export function useUpdateContent() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (content: Content) => {
+      const contents = storage.get<Content[]>('contents', []);
+      const index = contents.findIndex(c => c.id === content.id);
+      if (index !== -1) {
+        contents[index] = content;
+        storage.set('contents', contents);
+        logActivity('updated content', content.title);
+      }
+      return content;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['contents'] });
+      queryClient.invalidateQueries({ queryKey: ['activities'] });
+    }
+  });
+}
+
+export function useDeleteContent() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (id: string) => {
+      const contents = storage.get<Content[]>('contents', []);
+      const content = contents.find(c => c.id === id);
+      storage.set('contents', contents.filter(c => c.id !== id));
+      if (content) logActivity('deleted content', content.title);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['contents'] });
