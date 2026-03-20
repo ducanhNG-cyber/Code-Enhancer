@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Sidebar } from "./Sidebar";
 import { Header } from "./Header";
+import { TaskBot } from "@/components/TaskBot";
 import { useAuth } from "@/hooks/use-data";
 import { useLocation } from "wouter";
 
@@ -29,6 +30,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </div>
         </main>
       </div>
+      <TaskBot />
     </div>
   );
 }

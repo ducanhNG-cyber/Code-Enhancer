@@ -15,11 +15,12 @@ import Analytics from "@/pages/Analytics";
 import KPI from "@/pages/KPI";
 import ContentScheduler from "@/pages/ContentScheduler";
 import KnowledgeHub from "@/pages/KnowledgeHub";
+import Profile from "@/pages/Profile";
 
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      refetchOnWindowFocus: false, // Since it's local storage, no need to refetch heavily
+      refetchOnWindowFocus: false,
       staleTime: 1000 * 60,
     }
   }
@@ -37,13 +38,13 @@ function Router() {
       <Route path="/kpi" component={KPI} />
       <Route path="/scheduler" component={ContentScheduler} />
       <Route path="/knowledge" component={KnowledgeHub} />
+      <Route path="/profile" component={Profile} />
       <Route component={NotFound} />
     </Switch>
   );
 }
 
 function App() {
-  // Initialize mock data in local storage on first load
   useEffect(() => {
     initStorage();
   }, []);

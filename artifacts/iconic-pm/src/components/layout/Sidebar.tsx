@@ -1,6 +1,6 @@
 import { Link, useLocation } from "wouter";
 import { cn } from "@/lib/utils";
-import { LayoutDashboard, CheckSquare, Megaphone, LineChart, Target, CalendarDays, BookOpen, LogOut } from "lucide-react";
+import { LayoutDashboard, CheckSquare, Megaphone, LineChart, Target, CalendarDays, BookOpen, LogOut, UserCircle2 } from "lucide-react";
 import { useAuth } from "@/hooks/use-data";
 
 const navItems = [
@@ -63,22 +63,35 @@ export function Sidebar({ isOpen, setIsOpen }: { isOpen: boolean, setIsOpen: (v:
         </nav>
 
         <div className="p-4 border-t border-border/50 bg-muted/10">
-          <div className="flex items-center gap-3 p-3 rounded-xl bg-background border border-border shadow-sm">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center text-white font-bold shadow-inner">
+          <Link
+            href="/profile"
+            onClick={() => setIsOpen(false)}
+            className={cn(
+              "flex items-center gap-3 p-3 rounded-xl border shadow-sm transition-all group cursor-pointer",
+              location === '/profile'
+                ? "bg-primary/10 border-primary/30"
+                : "bg-background border-border hover:border-primary/40 hover:bg-primary/5"
+            )}
+          >
+            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center text-white font-bold shadow-inner shrink-0">
               {user?.name ? user.name.charAt(0).toUpperCase() : 'U'}
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-bold text-foreground truncate">{user?.name || 'Demo User'}</p>
-              <p className="text-xs text-muted-foreground truncate">{user?.email || 'demo@example.com'}</p>
+              <p className={cn("text-sm font-bold truncate transition-colors", location === '/profile' ? 'text-primary' : 'text-foreground group-hover:text-primary')}>
+                {user?.name || 'Demo User'}
+              </p>
+              <p className="text-xs text-muted-foreground truncate flex items-center gap-1">
+                <UserCircle2 className="w-3 h-3 shrink-0" /> View Profile
+              </p>
             </div>
             <button 
-              onClick={() => logout.mutate()}
-              className="p-2 text-muted-foreground hover:text-destructive hover:bg-destructive/10 rounded-lg transition-colors"
+              onClick={(e) => { e.preventDefault(); e.stopPropagation(); logout.mutate(); }}
+              className="p-2 text-muted-foreground hover:text-destructive hover:bg-destructive/10 rounded-lg transition-colors shrink-0"
               title="Log out"
             >
               <LogOut className="w-4 h-4" />
             </button>
-          </div>
+          </Link>
         </div>
       </aside>
     </>
